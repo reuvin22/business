@@ -292,6 +292,24 @@ export type Sale = Saved & {
   receiptNumber: string
 }
 
+// ---- Remittances -------------------------------------------------------------------------
+
+/** The income of one period: from the previous remittance (0 = there was none) up to periodEnd. */
+export type IncomeTotals = {
+  periodStart: number
+  periodEnd: number
+  firstSaleAt: number | null
+  revenue: number
+  cost: number
+  profit: number
+  salesCount: number
+  unitsSold: number
+  /** How the income came in, e.g. CASH, E_WALLET, ORDER_PAID */
+  sources: { source: string; amount: number }[]
+}
+
+export type Remittance = Saved & IncomeTotals & { note: string; remittedByUid: string; remittedByName: string }
+
 // ---- Commerce settings -------------------------------------------------------------------
 
 export type DeliverySettings = Saved & {
